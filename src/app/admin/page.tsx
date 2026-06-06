@@ -2,6 +2,7 @@ import Link from "next/link";
 import { headers } from "next/headers";
 import { QRCodeSVG } from "qrcode.react";
 import { eventOverview, groupClues, groups, participants } from "@/lib/hidden-group-data";
+import { AdminControls } from "./admin-controls";
 
 async function getAppOriginFromRequest() {
   const headerList = await headers();
@@ -119,6 +120,11 @@ export default async function AdminPage() {
             </div>
           </article>
         </section>
+
+        <AdminControls
+          initialParticipantTotal={eventOverview.activeParticipants}
+          initialGroups={groups}
+        />
       </div>
     </main>
   );
